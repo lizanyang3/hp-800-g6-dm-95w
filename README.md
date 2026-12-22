@@ -35,9 +35,31 @@ EFI/
     ├── ACPI/                # SSDT-PLUG / AWAC / EC-USBX / RHUB
     ├── Drivers/             # OpenRuntime / OpenCanopy / ResetNvramEntry / HfsPlus
     ├── Kexts/               # 16 个 kext，见下
-    ├── Resources/           # OpenCanopy 主题（chris1111\Fashion）
+    ├── Resources/           # OpenCanopy 主题，共 10 套（见下方「主题」）
     └── config.plist         # 已通过 ocvalidate 1.0.5 校验，0 报错
 ```
+
+## 主题（10 套）
+
+`EFI/OC/Resources/Image/<厂商>/<主题>/`，切换只需改 `Misc → Boot → PickerVariant`：
+
+| PickerVariant | 风格 | 来源 |
+| --- | --- | --- |
+| `chris1111\Fashion` | 当前默认，拟物化 | chris1111 |
+| `chris1111\Flavours-OSX26` | 现代扁平，偏 macOS 26 观感 | chris1111 |
+| `chris1111\Flavours-TahoeDisk` | 同上，磁盘图标为 Tahoe 风 | chris1111 |
+| `chris1111\Simple-Grey-Icon` | 极简灰 | chris1111 |
+| `Blackosx\BsxM1` | 深色，M1 风格 | blackosx |
+| `Blackosx\BsxImacBlue` | iMac 蓝，含背景图 | blackosx |
+| `Blackosx\BsxImacSilver` | iMac 银，含背景图 | blackosx |
+| `Acidanthera\GoldenGate` | 官方新主题 | Acidanthera |
+| `Acidanthera\Chardonnay` | 官方旧主题 | Acidanthera |
+| `Acidanthera\Syrah` | 官方旧主题 | Acidanthera |
+
+切换方法：改 `PickerVariant` 为表中字符串（plist 里反斜杠原样写一个 `\`），保存 → ocvalidate → 重启。
+OpenCanopy 只加载当前选中的主题，**多放主题不会拖慢启动**，只占 ESP 空间（Image 目录约 27MB）。
+
+> 新增的三套 Blackosx 主题均为 85 个图标的完整版本，覆盖 macOS 11+ 的新图标（AppleRecv、AppleTM 等），不会出现图标空白。
 
 kext 加载顺序（不要随意调整）：
 
